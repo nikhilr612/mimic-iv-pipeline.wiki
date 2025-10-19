@@ -1,4 +1,4 @@
-### 1. Raw MIMIC-IV Data Ingestion Patterns
+## Raw MIMIC-IV Data Ingestion Patterns
 
 #### Pattern A: Core Patient Demographics
 **Location:** `utils/hosp_preprocess_util.py:14-21`
@@ -76,7 +76,7 @@ def read_icustays_table(conn):
     """).df()
 ```
 
-### 2. **CRITICAL: Chunked Large File Processing Patterns**
+## Chunked Large File Processing Patterns
 
 #### Pattern D: Lab Events Chunked Processing (Memory Critical)
 **Location:** `utils/hosp_preprocess_util.py:295-327`
@@ -220,7 +220,7 @@ def impute_hadm_ids(conn, lab_table_name, adm_table_name):
     """)
 ```
 
-### 3. Processed Feature Data Access Patterns
+## Processed Feature Data Access Patterns
 
 #### Pattern G: Dynamic Cohort Loading
 **Location:** `model/data_generation.py:58-68`
@@ -281,7 +281,7 @@ def generate_cond(self):
     """).fetchone()[0]
 ```
 
-### 4. Individual Patient File Access Patterns
+## Individual Patient File Access Patterns
 
 #### Pattern I: Per-Patient Training Data Files
 **Location:** `model/dl_train.py:288-335`
@@ -321,7 +321,7 @@ def getXY(self, ids, labels):
     """).df()
 ```
 
-### 5. Multi-Version Path Access Patterns
+## Multi-Version Path Access Patterns
 
 #### Pattern J: Version-Specific File Access
 **Location:** `preprocessing/day_intervals_preproc/day_intervals_cohort.py:29-52`
